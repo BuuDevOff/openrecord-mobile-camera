@@ -1,0 +1,26 @@
+{
+  "title": "OR Mobile Camera",
+  "author": "BuuDevOff",
+  "description": "Your phone as a camera of your scene, over your own Wi-Fi, with only the phone's browser.",
+  "local_description": {
+    "fr-FR": "Votre téléphone comme caméra de votre scène, par votre propre Wi-Fi, avec le seul navigateur du téléphone."
+  },
+  "logo": "https://github.com/BuuDevOff/openrecord-mobile-camera/releases/download/v1.0.0/logo.png",
+  "banner": "https://github.com/BuuDevOff/openrecord-mobile-camera/releases/download/v1.0.0/banner.png",
+  "image": [
+    {
+      "url": "https://github.com/BuuDevOff/openrecord-mobile-camera/releases/download/v1.0.0/banner.png",
+      "alt": "The card of the source with a code to scan, and the page of the phone while it sends a test picture."
+    }
+  ],
+  "contact": "contact@openrecord.studio",
+  "file": "mobile-camera.orplugin",
+  "category": "source",
+  "tags": ["camera", "phone", "iphone", "android", "webcam"],
+  "details": "Add the source to a scene, scan the code it shows with your phone, continue past the warning of the browser, and allow the camera. There is no app to install on the phone.\n\n- Front or back camera, 640 x 360 to 1920 x 1080, 15 to 60 frames per second\n- Rotation, mirror, three qualities, and the phone's sound if you want it\n- Connects again by itself when the Wi-Fi drops\n- The delay is measured and shown on the phone\n\nThe picture goes from the phone to your computer over your own network, encrypted, through no other server. The port is open only while a source shows the plugin, and a code works once, for one phone at a time.",
+  "local_details": {
+    "fr-FR": "Ajoutez la source à une scène, scannez le code affiché avec votre téléphone, passez l'avertissement du navigateur, puis autorisez la caméra. Aucune application à installer sur le téléphone.\n\n- Caméra avant ou arrière, de 640 x 360 à 1920 x 1080, de 15 à 60 images par seconde\n- Rotation, miroir, trois qualités, et le son du téléphone si vous le voulez\n- Se reconnecte seul quand le Wi-Fi coupe\n- Le délai est mesuré et affiché sur le téléphone\n\nL'image va du téléphone à votre ordinateur par votre propre réseau, chiffrée, sans passer par un autre serveur. Le port n'est ouvert que lorsqu'une source affiche le plugin, et un code sert une fois, pour un seul téléphone à la fois."
+  },
+  "news": "First version.",
+  "local_news": { "fr-FR": "Première version." }
+}
