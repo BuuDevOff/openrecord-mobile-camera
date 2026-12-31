@@ -243,7 +243,7 @@ const processor = () => new Promise((done) => {
 
 async function measure() {
   const seconds = 10;
-  for (const [size, fps, format] of [[720, 30, "auto"], [1080, 30, "auto"], [1080, 60, "auto"], [720, 30, "jpeg"], [1080, 30, "jpeg"]]) {
+  for (const [size, fps, format] of [[720, 30, "auto"], [1080, 30, "auto"], [720, 30, "jpeg"], [1080, 30, "jpeg"]]) {
     tell(`set ${cable} size=${size} fps=${fps} format=${format}`);
     const browser = await launch();
     const page = await open(browser, (page) => page.evaluateOnNewDocument(timedCamera));

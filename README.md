@@ -78,7 +78,25 @@ not worth it for a first version.
 
 ## Measured
 
-MEASURED
+On one computer (Ryzen 7 7800X3D, Windows 11) that was busy with other builds, its
+processor at 100 %, with Chrome on the same computer in place of the phone. A camera
+made of a canvas holds the time each picture was drawn; the delay is from there to the
+picture received from the plugin by a stand-in for OpenRecord that asks 60 times a
+second. Wi-Fi, a phone's camera and OpenRecord's own drawing are not in it. Each line is
+10 seconds. Chrome could use the graphics card of the computer to encode H.264.
+
+| Camera, 30 a second | Delay, middle | Delay, 95th | Pictures shown a second | Processor, of one core |
+|---|---|---|---|---|
+| 1280 x 720, H.264 | 39 ms | 53 ms | 23.5 | 20 % |
+| 1920 x 1080, H.264 | 50 ms | 62 ms | 28.2 | 40 % |
+| 1280 x 720, JPEG | 38 ms | 52 ms | 27.8 | 5 % |
+| 1920 x 1080, JPEG | 60 ms | 74 ms | 26.2 | 10 % |
+
+Showing the code and waiting for a phone took 0.3 % of one core. The plugin's memory
+peaked at 49 MiB.
+
+1920 x 1080 at 60 a second was not reached there: 18 to 40 pictures a second were shown.
+The same run on a computer at rest is still to be done.
 
 ## Limits
 
