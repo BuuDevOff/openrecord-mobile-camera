@@ -63,10 +63,10 @@ fn a_phone_with_the_code_is_let_in_and_its_pictures_shown() {
         assert_eq!((shown.frame.width, shown.frame.height), (320, 180));
         assert!(is_red_and_blue(&shown.frame.rgba, 320));
         // Broken bytes break nothing: a key picture is asked for.
-        line.feed(&run, 3, &record(2, 0, 0.0, &[7; 900])).unwrap();
+        let broken = record(2, 0, 0.0, &[7; 900]);
         let start = Instant::now();
-        for turn in 4.. {
-            let (_, answer) = line.feed(&run, turn, &[]).unwrap();
+        for turn in 3.. {
+            let (_, answer) = line.feed(&run, turn, &broken).unwrap();
             if answer["told"]["key"] == true {
                 break;
             }

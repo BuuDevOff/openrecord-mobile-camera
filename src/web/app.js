@@ -264,6 +264,8 @@ const video2 = {
   refused: new Set(),
   /** When the pictures the encoder has not given back were handed over. */
   inside: [],
+  emptying: false,
+  emptied: 0,
 
   restart() { this.key = true; },
 
@@ -272,6 +274,7 @@ const video2 = {
     this.encoder = null;
     this.made = "";
     this.inside = [];
+    this.emptying = false;
   },
 
   config(width, height) {
@@ -334,16 +337,33 @@ const video2 = {
     }
   },
 
+  /** Whether the encoder is late, and is to be given nothing now. After a
+   * jam some keep a few pictures for good and give one back for each new one:
+   * they are emptied, which takes a key picture. */
+  held(now) {
+    if (this.emptying) return true;
+    if (this.inside.length < 2 || now - this.inside[0] < 150) return false;
+    // Emptied a moment ago: it is only slow. Fewer pictures, then.
+    if (now - this.emptied < 2000) return this.inside.length > 3;
+    const { encoder } = this;
+    this.emptying = true;
+    encoder.flush().catch(() => {}).then(() => {
+      if (this.encoder !== encoder) return;
+      this.emptying = false;
+      this.emptied = performance.now();
+      this.inside = [];
+      this.key = true;
+    });
+    return true;
+  },
+
   encode(at) {
     // Behind, or the network is: leave this picture out, before it is encoded.
     // A tenth of a second may wait, no more.
     const most = this.config(canvas.width, canvas.height).bitrate / 80;
     if (this.encoder.encodeQueueSize > 2 || bytes > most) return;
-    // An encoder that cannot follow: fewer pictures rather than a longer
-    // delay. One that gives nothing without the next picture still gets it.
     const now = performance.now();
-    const oldest = now - (this.inside[0] ?? now);
-    if (this.inside.length > 1 && oldest > 100 && oldest < 1000) return;
+    if (this.held(now)) return;
     const frame = new VideoFrame(canvas, { timestamp: Math.round(at * 1000) });
     try {
       this.encoder.encode(frame, { keyFrame: this.key });

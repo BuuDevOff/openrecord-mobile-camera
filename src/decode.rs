@@ -16,6 +16,10 @@ const MAX_LONG: usize = 1920;
 /// Its shortest side at most, with the edge a codec may add.
 const MAX_SHORT: usize = 1088;
 
+/// After this many H.264 units without a picture, a key one is asked for.
+#[cfg(windows)]
+const SILENT: u32 = 6;
+
 /// Whether this system decodes H.264 with what it has.
 pub const H264: bool = cfg!(windows);
 
@@ -47,6 +51,9 @@ pub struct Decoder {
     spare: Vec<u8>,
     #[cfg(windows)]
     h264: Option<h264::H264>,
+    /// How many H.264 units in a row gave no picture.
+    #[cfg(windows)]
+    silent: u32,
 }
 
 impl Decoder {
@@ -109,13 +116,20 @@ impl Decoder {
                 return Err(Problem::NeedsKey);
             }
             self.h264 = Some(h264::H264::open().map_err(|_| Problem::NoDecoder)?);
+            self.silent = 0;
         }
         let Some(decoder) = &mut self.h264 else {
             return Err(Problem::NoDecoder);
         };
         let decoded = decoder.decode(at, data, colors, &mut self.spare);
-        if decoded.is_err() {
+        // The decoder passes over what it cannot read and says nothing.
+        self.silent = match &decoded {
+            Ok(Some(_)) => 0,
+            _ => self.silent + 1,
+        };
+        if decoded.is_err() || self.silent >= SILENT {
             self.h264 = None;
+            return Err(Problem::NeedsKey);
         }
         decoded.map_err(|_| Problem::NeedsKey)
     }

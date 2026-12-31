@@ -18,7 +18,8 @@ in place of the phone. See [Limits](#limits).
 
 ## Install
 
-You need an OpenRecord with host API 0.1.3 or later.
+Needs host API 0.1.3, which OpenRecord has since 1.0.0-beta.1. It was tested with the
+plugin host of the version after that one.
 
 ```sh
 or plugin add https://github.com/BuuDevOff/openrecord-mobile-camera
