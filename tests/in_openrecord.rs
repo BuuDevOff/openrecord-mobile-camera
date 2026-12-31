@@ -111,8 +111,13 @@ fn a_phone_is_a_source_of_openrecord() {
         settings: [("address".to_owned(), "127.0.0.1".to_owned())].into(),
         place: None,
     };
-    let code = plugin.look(&view, "the code", code_of);
-    let port = code["https://localhost:".len()..].split('/').next();
+    // The first code may be for the address of the network, drawn before
+    // the address asked for here is taken.
+    const HERE: &str = "https://localhost:";
+    let code = plugin.look(&view, "the code of this computer", |rgba, width, height| {
+        code_of(rgba, width, height).filter(|code| code.starts_with(HERE))
+    });
+    let port = code[HERE.len()..].split('/').next();
     let mut line = Line::to(port.unwrap().parse().unwrap()).unwrap();
     let run = line.join(&code).unwrap().expect("the code opens the door");
     line.feed(&run, 1, &record(1, 0, 0.0, JPEG)).unwrap();
